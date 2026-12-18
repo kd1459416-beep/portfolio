@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>支援記録システム | 花房舞央 ポートフォリオ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=EB+Garamond:ital@1&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){var t=localStorage.getItem('mh-theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="site-inner">
+    <a class="brand" href="../index.html">花房舞央<span>Portfolio</span></a>
+    <nav class="site-nav">
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="テーマ切替">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="breadcrumb">
+    <a href="../index.html">TOP</a><span class="sep">/</span>
+    <a href="../index.html#products">Products</a><span class="sep">/</span>
+    <span class="current">支援記録システム</span>
+  </div>
+
+  <div class="product-hero">
+    <div class="eyebrow">
+      <span>WEB SYSTEM</span>
+      <span>・</span>
+      <span>Java / Spring Boot / PostgreSQL</span>
+      <span class="status dev">開発中</span>
+    </div>
+    <h1>支援記録システム</h1>
+    <p class="subtitle">障害者支援施設向け 業務記録Webシステム</p>
+    <p class="lede">障害者支援施設の職員が、利用者さん一人ひとりの日々の様子を記録・共有するためのWebシステム。現場で実際に感じていた不便さを、自分の手で解決するために開発しました。</p>
+    <div class="phase-note">
+      <b>開発フェーズ</b>
+      <span>主要機能は実装済み ー オフライン対応(接続時に自動送信)を検討中</span>
+    </div>
+  </div>
+
+  <div class="device-row">
+    <div class="browser-frame">
+      <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">fukushi-kiroku.local/records</span></div>
+      <div class="screen">
+        <div class="mock-pad">
+          <div class="mock-tab-row">
+            <span class="mock-tab on">記録</span>
+            <span class="mock-tab">申し送り</span>
+            <span class="mock-tab">予定</span>
+          </div>
+          <div class="mock-table-row"><span>12/18 食事</span><span>田中さん ほか3名</span></div>
+          <div class="mock-table-row"><span>12/18 体調 ●重要</span><span>佐藤さん</span></div>
+          <div class="mock-table-row"><span>12/17 入浴</span><span>全員</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="mock-note">※実際の画面そのものではなく、構成を示す簡易イメージです</p>
+
+  <div class="product-section">
+    <h4>きっかけ</h4>
+    <p>自分が支援員として実際に使っていた記録システムには、「どこに書けばよいか分かりにくい」「申し送りの印刷に隠れた手順が要る」「記録に書いた予定をカレンダーに入れ直す必要があり入れ忘れが起きる」「同じ内容を利用者全員分、一人ずつ入力する必要がある」といった困りごとがありました。現場で感じていたこれらの不便さを、自分の手で解決したいと思い開発しました。</p>
+  </div>
+
+  <div class="product-section">
+    <h4>主な機能</h4>
+    <ul class="bullet-list">
+      <li><b>記録</b> — 日付・種類(食事・入浴・体調など9種類)・利用者を選んで記録。「全員」を選ぶと、対象外の人だけチェックを外してまとめて入力できる。編集履歴はすべて残り、同時編集時は上書きを防ぐ。</li>
+      <li><b>申し送り</b> — 「●重要」を付けた記録が自動で集まり、そのまま印刷できる。</li>
+      <li><b>予定</b> — 記録の文章から「12月15日 10:00」のような日付表現を検出し、予定の候補として提示。</li>
+      <li><b>管理</b> — 職員・利用者の追加や退所を管理者のみが操作可能。退所後も過去の記録は残る。</li>
+    </ul>
+  </div>
+
+  <div class="product-section">
+    <h4>技術スタック</h4>
+    <div>
+      <div class="stack-row"><div class="layer">SERVER</div><div><div class="tech">Java 21, Spring Boot 4, Spring Data JPA</div><div class="role">業務ロジックとデータ永続化</div></div></div>
+      <div class="stack-row"><div class="layer">認証</div><div><div class="tech">Spring Security</div><div class="role">パスワードはBCryptで保存、CSRF対策</div></div></div>
+      <div class="stack-row"><div class="layer">DB</div><div><div class="tech">PostgreSQL 17</div><div class="role">記録・職員・利用者データの保存</div></div></div>
+      <div class="stack-row"><div class="layer">画面</div><div><div class="tech">HTML / CSS / JavaScript</div><div class="role">フレームワークを使わずに作成</div></div></div>
+    </div>
+  </div>
+
+  <div class="product-section">
+    <h4>技術的な工夫</h4>
+    <ul class="bullet-list">
+      <li><b>なりすまし防止</b> — 記入者名は画面から受け取らず、ログイン中の職員からサーバー側が設定する。</li>
+      <li><b>整合性の担保</b> — 全員まとめて入力はトランザクションで1つのまとまりとして保存し、途中失敗時は全件取り消す。同時編集は楽観的ロックで上書きを防ぐ。</li>
+      <li><b>誤検出に強い日付抽出</b> — 正規表現で「12/15」「１２月１５日」等の表記ゆれに対応しつつ、服薬量「1/2錠」や血圧「130/80」を日付と誤認しないよう除外。</li>
+      <li><b>権限制御</b> — 管理機能は画面のリンクを隠すだけでなく、サーバー側でもアクセスを制限。</li>
+    </ul>
+  </div>
+
+  <div class="product-section">
+    <h4>今後の展望</h4>
+    <p>事務所以外ではWi-Fiが届きにくい環境もあるため、記録を端末に一時保存し接続時に送信する、オフライン対応を検討中です。</p>
+  </div>
+
+  <div class="links-row">
+    <a class="btn primary" href="https://github.com/kd1459416-beep/fukushi-kiroku" target="_blank" rel="noopener">GitHub リポジトリ</a>
+  </div>
+
+  <div class="product-nav">
+    <a href="yorunohikari.html">← ヨルノヒカリ</a>
+    <a href="fog.html">fog（くもりガラス）→</a>
+  </div>
+</div>
+
+<footer class="site">
+  <div class="wrap" style="padding:0; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+    <span>花房舞央 — 神戸電子専門学校 AIシステム開発学科</span>
+    <a href="../index.html">← ポートフォリオ トップへ</a>
+  </div>
+</footer>
+
+<script src="../assets/theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ヨルノヒカリ | 花房舞央 ポートフォリオ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=EB+Garamond:ital@1&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){var t=localStorage.getItem('mh-theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="site-inner">
+    <a class="brand" href="../index.html">花房舞央<span>Portfolio</span></a>
+    <nav class="site-nav">
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="テーマ切替">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="breadcrumb">
+    <a href="../index.html">TOP</a><span class="sep">/</span>
+    <a href="../index.html#products">Products</a><span class="sep">/</span>
+    <span class="current">ヨルノヒカリ</span>
+  </div>
+
+  <div class="product-hero">
+    <div class="eyebrow">
+      <span>MOBILE APP</span>
+      <span>・</span>
+      <span>Flutter / Firebase / Gemini</span>
+      <span class="status dev">開発中</span>
+    </div>
+    <h1>ヨルノヒカリ</h1>
+    <p class="subtitle">夜間特化型の育児サポートアプリ ー 神戸電子専門学校 個人開発プロジェクト</p>
+    <p class="lede">夜中の授乳や夜泣き対応における「精神的孤立感」を、他の利用者の気配のリアルタイムな可視化と、匿名コミュニケーションによって和らげるアプリ。</p>
+    <div class="phase-note">
+      <b>開発フェーズ</b>
+      <span>Phase 2 実装完了(認証・DB・AI連携)— 次は実際の利用者によるユーザーテスト</span>
+    </div>
+  </div>
+
+  <div class="device-row">
+    <div class="phone-frame">
+      <div class="screen">
+        <div class="mock-pad">
+          <div class="mock-row">
+            <span class="mock-dot-glow" style="background:var(--accent-yoru); box-shadow:0 0 14px 4px var(--accent-yoru-soft);"></span>
+            <span class="mock-label">対応中: 3人</span>
+          </div>
+          <div class="mock-blob" style="background:var(--accent-yoru-soft);">🌙</div>
+          <div class="mock-card">授乳対応中 ・ 寝かしつけ中</div>
+          <div class="mock-bubble">今日もお疲れさま、無理しないでね</div>
+          <div class="mock-bubble me">ありがとう、助かる…</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="mock-note">※実際の画面そのものではなく、構成を示す簡易イメージです</p>
+
+  <div class="product-section">
+    <h4>課題と解決策</h4>
+    <p>ヒアリングで見えてきた課題と、それぞれに対する解決の考え方、実際に実装した機能の対応です。</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>見つかった課題</th><th>解決の考え方</th><th>機能</th></tr></thead>
+        <tbody>
+          <tr><td>深夜、授乳や夜泣きに一人で向き合う孤独感(52.7%が経験)</td><td>会話や外出のコストをかけずに「自分だけじゃない」と感じられる、緩やかな繋がりをつくる</td><td class="strong-cell">① 他者の存在を可視化</td></tr>
+          <tr><td>次の授乳タイミングや睡眠リズムが見えず、不安が積み重なる</td><td>記録を自動で可視化し、見通しが立つようにする</td><td class="strong-cell">② 授乳・夜泣き記録</td></tr>
+          <tr><td>深夜に人に気を遣わず話せる相手がおらず、弱音を飲み込んでしまう</td><td>気を遣わず話せる匿名の場と、いつでも応じるAIの、2つの逃げ場を用意する</td><td class="strong-cell">③ 2つのチャット機能</td></tr>
+          <tr><td>夜泣き対応が続き、心身の余裕がなくなる</td><td>音の力でリラックスと寝かしつけをサポートする</td><td class="strong-cell">④ ヒーリング音楽</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="evidence-note"><b>課題の根拠</b>：株式会社カラダノート「夜間育児に関する調査」(2024年, N=700)。孤独感が産後うつの中心的な要因であることは、周産期うつと孤独感に関する27件の質的研究のメタ統合(Adlington et al., 2023, BMC Psychiatry)でも確認されている。①②の解決策は関連する先行研究をヒントに立てた仮説であり、詳しい根拠と限界は下のQ&amp;Aで説明。</div>
+  </div>
+
+  <div class="product-section">
+    <h4>主な機能</h4>
+    <div class="grid-2">
+      <div class="feature-box"><div class="ftitle">🌙 他者の存在の可視化</div><p>「授乳対応中」「寝かしつけ中」ボタンで地図上に自分の灯りが点灯し、対応中の人数がリアルタイムに分かる。位置は登録地域から±約2.5kmランダムにずらして表示し、自宅は特定されない。</p></div>
+      <div class="feature-box"><div class="ftitle">📊 授乳・夜泣き記録</div><p>授乳の種類・量・様子や寝かしつけにかかった時間を記録。前回の授乳時刻や時間帯別の傾向をグラフで確認できる。</p></div>
+      <div class="feature-box"><div class="ftitle">💬 2つのチャット</div><p>完全匿名で悩みを共有できる「リアルママ広場」と、Gemini APIを使った「AIママ相談室」。AIはアドバイスの前にまず気持ちを受け止めるよう設計。</p></div>
+      <div class="feature-box"><div class="ftitle">🎵 ヒーリング音楽</div><p>夜泣きの緩和・寝かしつけをサポートする音源を再生。アプリに内蔵しているため通信不要・オフラインでも再生できる。</p></div>
+    </div>
+  </div>
+
+  <div class="product-section">
+    <h4>技術スタック</h4>
+    <div>
+      <div class="stack-row"><div class="layer">FRONTEND</div><div><div class="tech">Flutter / Dart</div><div class="role">iOS・Androidを1つのコードベースで開発</div></div></div>
+      <div class="stack-row"><div class="layer">地図</div><div><div class="tech">flutter_map, latlong2, OpenStreetMap / Esri</div><div class="role">地図の描画と座標計算</div></div></div>
+      <div class="stack-row"><div class="layer">AI</div><div><div class="tech">Gemini API(google_generative_ai)</div><div class="role">gemini-3.5-flash-liteを優先利用し、混雑時はgemini-3.8-flashへ自動フォールバック</div></div></div>
+      <div class="stack-row"><div class="layer">認証</div><div><div class="tech">Firebase Authentication</div><div class="role">メール/パスワード・匿名ログイン</div></div></div>
+      <div class="stack-row"><div class="layer">DB</div><div><div class="tech">Cloud Firestore</div><div class="role">灯りの状態・記録・チャット投稿をリアルタイム同期</div></div></div>
+      <div class="stack-row"><div class="layer">通知</div><div><div class="tech">flutter_local_notifications, timezone</div><div class="role">授乳リマインダーのローカル通知</div></div></div>
+    </div>
+  </div>
+
+  <div class="product-section">
+    <h4>開発上の工夫</h4>
+    <ul class="bullet-list">
+      <li><b>プライバシーに配慮した可視化</b> — 位置情報はGPSではなく登録地域の座標をもとに算出し、さらにランダムに±約2.5kmずらしてから表示。自宅や現在地が特定されない設計。</li>
+      <li><b>深夜でも固まらない通信設計</b> — 記録や灯りの書き込みは保存の完了を待たずに画面へ即時反映。Firestoreの端末キャッシュで電波が弱い状況でも操作が止まらない。</li>
+      <li><b>安全性を考えたAIプロンプト設計</b> — 「まず気持ちを受け止める→必要な場合のみ助言」という順序を明示し、医療判断が必要な内容は小児科への相談を促し、深刻な様子が見られる場合は相談窓口や専門家につなぐよう設計。</li>
+      <li><b>AIの失敗に強い設計</b> — Gemini APIが混雑・タイムアウト・設定ミスで失敗した場合、原因ごとに分かりやすい日本語メッセージを表示し、必要に応じて別モデルへ自動切替。</li>
+      <li><b>最低限のモデレーション</b> — 匿名投稿には暴言・連絡先交換を検知するNGワードフィルタを設置。複数人から通報された投稿は自動的に非表示になる。</li>
+    </ul>
+  </div>
+
+  <div class="product-section">
+    <h4>競合との差別化</h4>
+    <p>実在する育児記録アプリ3つと比較。特に「授乳ノート」は52.7%の調査データの出典元でもあり、夜間の授乳人数を可視化する発想がヨルノヒカリと最も近い。</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th></th><th class="self-col">ヨルノヒカリ</th><th>授乳ノート</th><th>ぴよログ</th><th>ママリ</th></tr></thead>
+        <tbody>
+          <tr><td class="strong-cell">夜間の「仲間の存在」可視化</td><td class="self-cell"><span class="lv strong">◎</span> 地図上に光で可視化</td><td class="center"><span class="lv mid">○</span></td><td class="center"><span class="lv none">×</span></td></tr>
+          <tr><td class="strong-cell">記録機能の充実度</td><td class="self-cell"><span class="lv mid">○</span> 授乳・寝かしつけ</td><td class="center"><span class="lv strong">◎</span></td><td class="center"><span class="lv strong">◎</span></td></tr>
+          <tr><td class="strong-cell">匿名での相談・雑談の場</td><td class="self-cell"><span class="lv strong">◎</span> 完全匿名の広場</td><td class="center"><span class="lv none">×</span></td><td class="center"><span class="lv mid">○</span></td></tr>
+          <tr><td class="strong-cell">AIによる相談対応</td><td class="self-cell"><span class="lv strong">◎</span> 感情承認を優先</td><td class="center"><span class="lv none">×</span></td><td class="center"><span class="lv weak">△</span></td></tr>
+          <tr><td class="strong-cell">ヒーリング音楽・寝かしつけ支援</td><td class="self-cell"><span class="lv strong">◎</span></td><td class="center"><span class="lv none">×</span></td><td class="center"><span class="lv none">×</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-legend">
+      <span><b class="lv strong">◎</b> 強み・充実</span>
+      <span><b class="lv mid">○</b> 対応している</span>
+      <span><b class="lv weak">△</b> 限定的・未確認</span>
+      <span><b class="lv none">×</b> 機能なし(公開情報ベース)</span>
+    </div>
+    <div class="evidence-note"><b>出典</b>：カラダノート「授乳ノート」の夜間授乳人数表示機能(BabyTech.jp, 2024 / PR TIMES)、育児記録アプリの人気ランキング(マイナビ, 2026)をもとに作成した、公開情報ベースのスナップショットです。</div>
+  </div>
+
+  <div class="product-section">
+    <h4>想定質問 Q&amp;A</h4>
+    <div style="margin-top:12px;">
+      <details class="qa"><summary>なぜFlutterを選んだのですか？</summary><div class="answer">全国のママさんに使ってほしかったからです。iOSの人だけ、Androidの人だけに絞ってしまうと、届けられる相手が半分になってしまいます。Flutterなら1つのコードで両OS向けに出せるので、使ってくれる母数を増やせて、その分レビューや感想も集まりやすくなり、より良い改善につなげられると考えました。</div></details>
+      <details class="qa"><summary>位置情報はどこまで正確に取得していますか？プライバシーは大丈夫ですか？</summary><div class="answer">GPSで正確な現在地は取得していません。設定画面で選んだ<b>都道府県・市区町村</b>の座標をもとに、さらに緯度・経度をランダムに±約2.5km分ずらして地図に表示しています(<code>RegionService.blur()</code>)。そのため地図上では「大体この地域に誰かがいる」までしか分からず、自宅を特定することはできません。</div></details>
+      <details class="qa"><summary>セキュリティ・モデレーション面でどんな対策をしていますか？</summary><div class="answer">認証はFirebase Authentication(匿名・メール・Google)を使い、通信はFirebase SDK経由で標準的にHTTPS/TLS暗号化されています。投稿者名も実名ではなく「匿名＋UIDの先頭4文字」のみを表示し、個人の特定を避けています。荒れた投稿への対策としては、NGワードフィルタ(暴言・連絡先交換の自動検出)と、通報による自動非表示機能(同じ人からの二重通報は無効、3人以上に通報された投稿は自動で一覧から消える)を実装済みです。一方で、これらはすべてアプリ(クライアント)側の対策で、Firestoreのセキュリティルールによるサーバー側の強制はまだ入れていません。「今は入口でのチェックと、利用者同士の通報で防いでいる。次はサーバー側のルール整備が本番リリース前の最優先課題」というのが正直なところです。</div></details>
+      <details class="qa"><summary>なぜFirebaseを選んだのですか？自前サーバーではダメなのですか？</summary><div class="answer">個人開発でサーバーの運用・監視まで行うのは現実的でないため、認証・リアルタイムDBを一括で提供するFirebaseを採用しました。特に「誰かが灯りを点けたら全員の地図に即座に反映する」というリアルタイム性は、Firestoreの購読(listen)の仕組みをそのまま使うことで、自前のサーバー処理なしに実現できています。</div></details>
+      <details class="qa"><summary>「孤独感が軽減する」と言い切れるのですか？</summary><div class="answer">正直に言うと、言い切れません。「緩やかな繋がり」は、オンラインコミュニティでの弱い繋がりが孤独感と負の関連を示すという調査(Kim &amp; Katagiri, 2023、ただし高齢者対象・横断調査)と、SNS上の友人を支えと感じている人が多いという認識調査(Baker &amp; Yang, 2018)が根拠で、どちらも孤独感が実際に下がったかを実証した研究ではありません。AI対話についても、抑うつ・不安症状の有意な軽減を示したパイロット研究(Graupensperger et al., 2026)はあるものの対照群がなく、同研究内では孤独感自体の軽減は有意差に至っていません。「孤独感を和らげる一助になる可能性がある」という表現にとどめ、言い切らないのが正直な立場です。</div></details>
+    </div>
+  </div>
+
+  <div class="links-row">
+    <a class="btn primary" href="https://github.com/kd1459416-beep/Yorunohikari0" target="_blank" rel="noopener">GitHub リポジトリ</a>
+  </div>
+
+  <div class="product-nav">
+    <span></span>
+    <a href="fukushi.html">支援記録システム →</a>
+  </div>
+</div>
+
+<footer class="site">
+  <div class="wrap" style="padding:0; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+    <span>花房舞央 — 神戸電子専門学校 AIシステム開発学科</span>
+    <a href="../index.html">← ポートフォリオ トップへ</a>
+  </div>
+</footer>
+
+<script src="../assets/theme.js"></script>
+</body>
+</html>
