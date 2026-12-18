@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ITニュースカレンダー | 花房舞央 ポートフォリオ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Fraunces:ital,wght@1,400&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){var t=localStorage.getItem('mh-theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="site-inner">
+    <a class="brand" href="../index.html">花房舞央<span>Portfolio</span></a>
+    <nav class="site-nav">
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+      <button class="bulb-toggle" id="themeToggle" type="button" aria-label="テーマ切替(電球の紐を引く)">
+        <span class="socket"></span>
+        <span class="bulb"></span>
+        <span class="cord"></span>
+        <span class="knob"></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="breadcrumb">
+    <a href="../index.html">TOP</a><span class="sep">/</span>
+    <a href="../index.html#products">Products</a><span class="sep">/</span>
+    <span class="current">ITニュースカレンダー</span>
+  </div>
+
+  <div class="product-hero">
+    <div class="eyebrow">
+      <span>WEB TOOL</span>
+      <span>・</span>
+      <span>Python / GitHub Actions / Cloudflare Pages</span>
+      <span class="status live">公開中</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+      <h1>ITニュースカレンダー</h1>
+      <button class="like-btn" type="button" data-like-id="it-news-calendar" data-base-count="0">
+        <span class="heart">🤍</span><span class="like-count">0</span>
+      </button>
+    </div>
+    <p class="subtitle">RSSを集めて、月/週カレンダーで眺められるようにするツール</p>
+    <p class="lede">IT系ニュースサイトのRSSから「タイトル・URL・日付・配信元」だけを集めて、月/週カレンダーで見られるようにするツールです。自分が追いたいニュースを、カレンダー形式で見通しよく追えるようにしたくて作りました。</p>
+    <div class="phase-note">
+      <b>公開状況</b>
+      <span>個人利用中 ー GitHub Actionsが3時間ごとに自動収集・公開(Cloudflare Pages, パスワード保護)</span>
+    </div>
+  </div>
+
+  <div class="device-row">
+    <div class="browser-frame">
+      <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">it-news-calendar</span></div>
+      <div class="screen">
+        <div class="mock-pad">
+          <div class="mock-tab-row">
+            <span class="mock-tab on">ニュース</span>
+            <span class="mock-tab">技術ブログ</span>
+          </div>
+          <div class="mock-row" style="flex-wrap:wrap; gap:6px;">
+            <span class="mock-tab">AI</span>
+            <span class="mock-tab">セキュリティ</span>
+            <span class="mock-tab">政策・行政</span>
+          </div>
+          <div class="mock-table-row"><span>16日(今日)</span><span>14件</span></div>
+          <div class="mock-table-row"><span>15日</span><span>17件</span></div>
+          <div class="mock-table-row"><span>14日</span><span>3件</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="mock-note">※実際の画面そのものではなく、構成を示す簡易イメージです</p>
+
+  <div class="product-section">
+    <h4>きっかけ</h4>
+    <p>追いたいIT系ニュースが複数サイトに散らばっていて、毎回それぞれを見に行くのが手間でした。RSSで配信元をまとめ、日付ベースのカレンダーで「この日は何件あったか」が一目で分かるようにしたいと思い作りました。</p>
+  </div>
+
+  <div class="product-section">
+    <h4>主な機能</h4>
+    <ul class="bullet-list">
+      <li><b>カレンダー表示</b> — 月表示・週表示を切り替えられ、日付をクリックするとその日の記事一覧が出る。</li>
+      <li><b>絞り込み</b> — 配信元(官公庁など)やテーマ(AI・セキュリティ・政策など)、キーワードで記事を絞り込める。よく使う条件は「マイジャンル」として保存可能。</li>
+      <li><b>自動収集</b> — GitHub Actionsが3時間ごとにRSSを取得し、サイトを自動で作り直す。Macの電源が切れていても更新され続ける。</li>
+      <li><b>ホーム画面追加</b> — スマホのホーム画面にアイコンを追加して、アプリのように開ける。</li>
+    </ul>
+  </div>
+
+  <div class="product-section">
+    <h4>技術スタック</h4>
+    <div>
+      <div class="stack-row"><div class="layer">取得</div><div><div class="tech">Python(標準ライブラリのみ)</div><div class="role">RSSの取得・整形。追加インストール不要</div></div></div>
+      <div class="stack-row"><div class="layer">自動化</div><div><div class="tech">GitHub Actions</div><div class="role">3時間ごとの定期取得とサイトの再公開</div></div></div>
+      <div class="stack-row"><div class="layer">公開</div><div><div class="tech">Cloudflare Pages, Workers</div><div class="role">サイト配信と、ミドルウェアによるパスワード保護</div></div></div>
+      <div class="stack-row"><div class="layer">画面</div><div><div class="tech">HTML / CSS / JavaScript</div><div class="role">カレンダー描画・絞り込みUI</div></div></div>
+    </div>
+  </div>
+
+  <div class="product-section">
+    <h4>工夫した点</h4>
+    <ul class="bullet-list">
+      <li><b>異常検知フェイルセーフ</b> — 取得できた記事数が前回の半分以下になっていたら、何かがおかしいとみなして公開を中止し、サイトは前の状態のまま残す。</li>
+      <li><b>アクセス制限への配慮</b> — 同じフィードには60分以内に再アクセスしない制限をかけ、配信元サーバーへの負荷を抑えている。</li>
+      <li><b>データの保護とロールバック</b> — 毎回の記事データをパスワードで暗号化してGitHub Actionsに14日間保管し、問題があれば指定した回の状態に戻せる。</li>
+      <li><b>検索エンジン非公開</b> — パスワード保護に加え、検索エンジンにも載らないようにして個人利用の範囲に閉じている。</li>
+    </ul>
+  </div>
+
+  <div class="links-row">
+    <a class="btn primary" href="https://github.com/kd1459416-beep/it-news-calendar" target="_blank" rel="noopener">GitHub リポジトリ</a>
+    <a class="btn ghost" href="https://it-news-cal-7f3k.pages.dev/" target="_blank" rel="noopener">デモを見る(パスワード保護・個人利用)</a>
+  </div>
+
+  <div class="product-nav">
+    <a href="fog.html">← fog（くもりガラス）</a>
+    <span></span>
+  </div>
+</div>
+
+<footer class="site">
+  <div class="wrap" style="padding:0; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+    <span>花房舞央 — 神戸電子専門学校 AIシステム開発学科</span>
+    <a href="../index.html">← ポートフォリオ トップへ</a>
+  </div>
+</footer>
+
+<script src="../assets/theme.js"></script>
+</body>
+</html>

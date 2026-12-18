@@ -10,8 +10,8 @@
   --radius-sm: 9px;
 
   --font-display: 'Zen Maru Gothic', 'Zen Kaku Gothic New', sans-serif;
-  --font-body: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif;
-  --font-serif: 'EB Garamond', 'Lora', serif;
+  --font-body: 'Zen Maru Gothic', 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif;
+  --font-serif: 'Fraunces', 'Lora', serif;
   --font-label: 'Space Grotesk', 'Zen Kaku Gothic New', sans-serif;
 }
 
@@ -33,6 +33,9 @@
   --accent-fukushi-soft: #d9ece7;
   --accent-fog: #7c7fae;
   --accent-fog-soft: #e4e3f2;
+  --accent-news: #b2574e;
+  --accent-news-soft: #f3ddd9;
+  --like: #d1576b;
 }
 
 /* ダーク */
@@ -52,6 +55,9 @@
   --accent-fukushi-soft: #203330;
   --accent-fog: #a3a6e0;
   --accent-fog-soft: #2a2b3c;
+  --accent-news: #e39089;
+  --accent-news-soft: #3a2420;
+  --like: #ef7d90;
 }
 
 @media (prefers-color-scheme: dark){
@@ -71,6 +77,9 @@
     --accent-fukushi-soft: #203330;
     --accent-fog: #a3a6e0;
     --accent-fog-soft: #2a2b3c;
+    --accent-news: #e39089;
+    --accent-news-soft: #3a2420;
+    --like: #ef7d90;
   }
 }
 
@@ -111,13 +120,44 @@ header.site{
 .site-nav a{ color: var(--fg-muted); }
 .site-nav a:hover{ color: var(--fg); }
 
-.theme-toggle{
-  width: 38px; height: 38px; border-radius: 50%;
-  border: 1px solid var(--border); background: var(--surface);
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer; font-size: 16px; flex: none;
+/* ---- 電球コード風ライト/ダーク切替 ---- */
+.bulb-toggle{
+  position: relative; width: 34px; height: 52px; flex: none;
+  background: none; border: none; cursor: pointer; padding: 0;
 }
-.theme-toggle:hover{ border-color: var(--fg-muted); }
+.bulb-toggle .socket{
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 10px; height: 6px; border-radius: 2px 2px 0 0; background: var(--fg-muted); opacity: .5;
+}
+.bulb-toggle .bulb{
+  position: absolute; top: 5px; left: 50%; transform: translateX(-50%);
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--surface-soft); border: 1.5px solid var(--border);
+  transition: background .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+:root[data-theme="light"] .bulb-toggle .bulb{
+  background: #ffe49a; border-color: #e8c565;
+  box-shadow: 0 0 14px 5px rgba(255,210,110,0.55);
+}
+.bulb-toggle .filament{
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+  font-size: 9px; line-height: 1; opacity: .35;
+}
+:root[data-theme="light"] .bulb-toggle .filament{ opacity: .6; }
+.bulb-toggle .cord{
+  position: absolute; top: 27px; left: 50%; transform: translateX(-50%);
+  width: 2px; height: 16px; background: var(--fg-muted); opacity: .5;
+  transform-origin: top center;
+  transition: height .12s ease;
+}
+.bulb-toggle .knob{
+  position: absolute; top: 42px; left: 50%; transform: translateX(-50%);
+  width: 9px; height: 9px; border-radius: 50%; background: var(--fg-muted); opacity: .6;
+  transition: top .12s ease;
+}
+.bulb-toggle.pulling .cord{ height: 21px; }
+.bulb-toggle.pulling .knob{ top: 47px; }
+.bulb-toggle:hover .bulb{ border-color: var(--fg-muted); }
 
 /* ---- パンくず ---- */
 .breadcrumb{
@@ -184,6 +224,27 @@ header.site{
 }
 .status.live{ background: var(--accent-fukushi-soft); color: var(--accent-fukushi); }
 .status.dev{ background: var(--accent-yoru-soft); color: var(--accent-yoru); }
+
+/* ---- いいねボタン ---- */
+.like-btn{
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--border); background: var(--surface-soft);
+  border-radius: 999px; padding: 6px 13px; cursor: pointer;
+  font-family: var(--font-label); font-size: 12px; font-weight: 600; color: var(--fg-muted);
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.like-btn .heart{ display: inline-block; transition: transform .25s cubic-bezier(.4,0,.2,1.6); }
+.like-btn:hover{ border-color: var(--like); }
+.like-btn.liked{ background: color-mix(in srgb, var(--like) 14%, var(--surface-soft)); border-color: var(--like); color: var(--like); }
+.like-btn.liked .heart{ transform: scale(1.25); }
+.like-btn.pop .heart{ animation: like-pop .4s ease; }
+@keyframes like-pop{
+  0%{ transform: scale(1); }
+  35%{ transform: scale(1.5) rotate(-8deg); }
+  60%{ transform: scale(0.9) rotate(4deg); }
+  100%{ transform: scale(1.25); }
+}
+.product-card-top{ display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; width: 100%; }
 
 /* ---- スキル ---- */
 .chip-row{ display: flex; flex-wrap: wrap; gap: 10px; }
@@ -303,6 +364,21 @@ footer.site{
   padding: 20px 22px; box-shadow: var(--shadow);
 }
 .copy-feedback{ font-size: 12px; color: var(--accent-fukushi); visibility: hidden; }
+
+/* ---- 連絡先ボタン：押すとホバーのようにメールが出るポップオーバー ---- */
+.contact-popover-wrap{ position: relative; display: inline-flex; }
+.contact-popover{
+  position: absolute; bottom: calc(100% + 10px); left: 0; transform: translateY(4px);
+  background: var(--fg); color: var(--bg); padding: 9px 16px; border-radius: 10px;
+  font-family: var(--font-label); font-size: 13px; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity .15s ease, transform .15s ease;
+  cursor: pointer;
+}
+.contact-popover::after{
+  content: ""; position: absolute; top: 100%; left: 24px;
+  border: 6px solid transparent; border-top-color: var(--fg);
+}
+.contact-popover-wrap.open .contact-popover{ opacity: 1; pointer-events: auto; transform: translateY(0); }
 
 /* ---- 表（課題と解決策・競合比較など） ---- */
 .table-wrap{ overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); margin-top: 14px; }

@@ -6,7 +6,7 @@
 <title>支援記録システム | 花房舞央 ポートフォリオ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=EB+Garamond:ital@1&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Fraunces:ital,wght@1,400&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
 <script>(function(){var t=localStorage.getItem('mh-theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
@@ -19,7 +19,12 @@
       <a href="../index.html#products">Products</a>
       <a href="../index.html#skills">Skills</a>
       <a href="../index.html#contact">Contact</a>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="テーマ切替">🌙</button>
+      <button class="bulb-toggle" id="themeToggle" type="button" aria-label="テーマ切替(電球の紐を引く)">
+        <span class="socket"></span>
+        <span class="bulb"></span>
+        <span class="cord"></span>
+        <span class="knob"></span>
+      </button>
     </nav>
   </div>
 </header>
@@ -39,7 +44,12 @@
       <span>Java / Spring Boot / PostgreSQL</span>
       <span class="status dev">開発中</span>
     </div>
-    <h1>支援記録システム</h1>
+    <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+      <h1>支援記録システム</h1>
+      <button class="like-btn" type="button" data-like-id="fukushi" data-base-count="0">
+        <span class="heart">🤍</span><span class="like-count">0</span>
+      </button>
+    </div>
     <p class="subtitle">障害者支援施設向け 業務記録Webシステム</p>
     <p class="lede">障害者支援施設の職員が、利用者さん一人ひとりの日々の様子を記録・共有するためのWebシステム。現場で実際に感じていた不便さを、自分の手で解決するために開発しました。</p>
     <div class="phase-note">

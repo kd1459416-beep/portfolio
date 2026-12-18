@@ -7,7 +7,7 @@
 <meta name="description" content="花房舞央(神戸電子専門学校 AIシステム開発学科)のポートフォリオ。ヨルノヒカリ・支援記録システム・fogの3つの個人開発プロジェクトを紹介。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=EB+Garamond:ital@1&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Fraunces:ital,wght@1,400&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <script>(function(){var t=localStorage.getItem('mh-theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
@@ -20,7 +20,12 @@
       <a href="#products">Products</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="テーマ切替">🌙</button>
+      <button class="bulb-toggle" id="themeToggle" type="button" aria-label="テーマ切替(電球の紐を引く)">
+        <span class="socket"></span>
+        <span class="bulb"></span>
+        <span class="cord"></span>
+        <span class="knob"></span>
+      </button>
     </nav>
   </div>
 </header>
@@ -44,52 +49,88 @@
 
     <div class="product-grid">
 
-      <a class="product-card" href="products/yorunohikari.html" style="display:flex;">
-        <div class="product-icon" style="background:var(--accent-yoru-soft);">🌙</div>
-        <div class="product-body">
-          <div class="product-top-row">
-            <h3>ヨルノヒカリ</h3>
-            <span class="status dev">開発中</span>
+      <div class="product-card-wrap" style="position:relative;">
+        <a class="product-card" href="products/yorunohikari.html" style="display:flex;">
+          <div class="product-icon" style="background:var(--accent-yoru-soft);">🌙</div>
+          <div class="product-body">
+            <div class="product-top-row">
+              <h3>ヨルノヒカリ</h3>
+              <span class="status dev">開発中</span>
+            </div>
+            <p class="product-desc">夜間の授乳・夜泣き対応の孤独感を、他の利用者の気配の可視化と匿名コミュニケーションで和らげる、夜間特化型の育児サポートアプリ。</p>
+            <div class="tag-row">
+              <span class="tag">Flutter / Dart</span>
+              <span class="tag">Firebase</span>
+              <span class="tag">Gemini API</span>
+            </div>
           </div>
-          <p class="product-desc">夜間の授乳・夜泣き対応の孤独感を、他の利用者の気配の可視化と匿名コミュニケーションで和らげる、夜間特化型の育児サポートアプリ。</p>
-          <div class="tag-row">
-            <span class="tag">Flutter / Dart</span>
-            <span class="tag">Firebase</span>
-            <span class="tag">Gemini API</span>
-          </div>
-        </div>
-      </a>
+        </a>
+        <button class="like-btn" type="button" data-like-id="yorunohikari" data-base-count="0" style="position:absolute; top:22px; right:22px;">
+          <span class="heart">🤍</span><span class="like-count">0</span>
+        </button>
+      </div>
 
-      <a class="product-card" href="products/fukushi.html" style="display:flex;">
-        <div class="product-icon" style="background:var(--accent-fukushi-soft);">📋</div>
-        <div class="product-body">
-          <div class="product-top-row">
-            <h3>支援記録システム</h3>
-            <span class="status dev">開発中</span>
+      <div class="product-card-wrap" style="position:relative;">
+        <a class="product-card" href="products/fukushi.html" style="display:flex;">
+          <div class="product-icon" style="background:var(--accent-fukushi-soft);">📋</div>
+          <div class="product-body">
+            <div class="product-top-row">
+              <h3>支援記録システム</h3>
+              <span class="status dev">開発中</span>
+            </div>
+            <p class="product-desc">障害者支援施設の職員が、利用者さん一人ひとりの日々の様子を記録・共有するためのWebシステム。現場での困りごとを自分の手で解決。</p>
+            <div class="tag-row">
+              <span class="tag">Java / Spring Boot</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Spring Security</span>
+            </div>
           </div>
-          <p class="product-desc">障害者支援施設の職員が、利用者さん一人ひとりの日々の様子を記録・共有するためのWebシステム。現場での困りごとを自分の手で解決。</p>
-          <div class="tag-row">
-            <span class="tag">Java / Spring Boot</span>
-            <span class="tag">PostgreSQL</span>
-            <span class="tag">Spring Security</span>
-          </div>
-        </div>
-      </a>
+        </a>
+        <button class="like-btn" type="button" data-like-id="fukushi" data-base-count="0" style="position:absolute; top:22px; right:22px;">
+          <span class="heart">🤍</span><span class="like-count">0</span>
+        </button>
+      </div>
 
-      <a class="product-card" href="products/fog.html" style="display:flex;">
-        <div class="product-icon" style="background:var(--accent-fog-soft);">🌫️</div>
-        <div class="product-body">
-          <div class="product-top-row">
-            <h3>fog（くもりガラス）</h3>
-            <span class="status live">公開中</span>
+      <div class="product-card-wrap" style="position:relative;">
+        <a class="product-card" href="products/fog.html" style="display:flex;">
+          <div class="product-icon" style="background:var(--accent-fog-soft);">🌫️</div>
+          <div class="product-body">
+            <div class="product-top-row">
+              <h3>fog（くもりガラス）</h3>
+              <span class="status live">公開中</span>
+            </div>
+            <p class="product-desc">カメラに映った自分が、湯気でくもった鏡になるブラウザアプリ。手のジェスチャーで描いたり拭いたりできる、遊び心のある表現作品。</p>
+            <div class="tag-row">
+              <span class="tag">Python / Flask</span>
+              <span class="tag">インタラクティブ</span>
+            </div>
           </div>
-          <p class="product-desc">カメラに映った自分が、湯気でくもった鏡になるブラウザアプリ。手のジェスチャーで描いたり拭いたりできる、遊び心のある表現作品。</p>
-          <div class="tag-row">
-            <span class="tag">Python / Flask</span>
-            <span class="tag">インタラクティブ</span>
+        </a>
+        <button class="like-btn" type="button" data-like-id="fog" data-base-count="0" style="position:absolute; top:22px; right:22px;">
+          <span class="heart">🤍</span><span class="like-count">0</span>
+        </button>
+      </div>
+
+      <div class="product-card-wrap" style="position:relative;">
+        <a class="product-card" href="products/it-news-calendar.html" style="display:flex;">
+          <div class="product-icon" style="background:var(--accent-news-soft);">📰</div>
+          <div class="product-body">
+            <div class="product-top-row">
+              <h3>ITニュースカレンダー</h3>
+              <span class="status live">公開中</span>
+            </div>
+            <p class="product-desc">IT系ニュースサイトのRSSから記事を集めて、月/週カレンダーで見られるようにするツール。GitHub Actionsで自動更新。</p>
+            <div class="tag-row">
+              <span class="tag">Python</span>
+              <span class="tag">GitHub Actions</span>
+              <span class="tag">Cloudflare Pages</span>
+            </div>
           </div>
-        </div>
-      </a>
+        </a>
+        <button class="like-btn" type="button" data-like-id="it-news-calendar" data-base-count="0" style="position:absolute; top:22px; right:22px;">
+          <span class="heart">🤍</span><span class="like-count">0</span>
+        </button>
+      </div>
 
     </div>
   </section>
@@ -110,6 +151,8 @@
       <span class="chip">PostgreSQL</span>
       <span class="chip">Python / Flask</span>
       <span class="chip">Git / GitHub</span>
+      <span class="chip">GitHub Actions</span>
+      <span class="chip">Cloudflare Pages</span>
       <span class="chip">個人開発でのUI/UX設計</span>
     </div>
   </section>
@@ -122,9 +165,10 @@
       </div>
     </div>
     <div class="contact-row">
-      <span id="emailText">kd1459416@gmail.com</span>
-      <button class="btn ghost" id="copyBtn" type="button">コピー</button>
-      <span class="copy-feedback" id="copyFeedback">コピーしました</span>
+      <div class="contact-popover-wrap" id="contactPopoverWrap">
+        <button class="btn ghost" id="contactBtn" type="button">連絡先</button>
+        <span class="contact-popover" id="contactPopover" data-email="kd1459416@gmail.com">kd1459416@gmail.com(押してコピー)</span>
+      </div>
       <a class="btn ghost" href="https://github.com/kd1459416-beep" target="_blank" rel="noopener">GitHub: kd1459416-beep</a>
     </div>
   </section>
@@ -136,20 +180,5 @@
 </div>
 
 <script src="assets/theme.js"></script>
-<script>
-(function () {
-  var btn = document.getElementById('copyBtn');
-  var fb = document.getElementById('copyFeedback');
-  if (!btn) return;
-  btn.addEventListener('click', function () {
-    var text = 'kd1459416@gmail.com';
-    function show() {
-      fb.style.visibility = 'visible';
-      setTimeout(function () { fb.style.visibility = 'hidden'; }, 1800);
-    }
-    try { navigator.clipboard.writeText(text).then(show, show); } catch (e) { show(); }
-  });
-})();
-</script>
 </body>
 </html>

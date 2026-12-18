@@ -6,7 +6,7 @@
 <title>fog（くもりガラス）| 花房舞央 ポートフォリオ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=EB+Garamond:ital@1&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Fraunces:ital,wght@1,400&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
 <script>(function(){var t=localStorage.getItem('mh-theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
@@ -19,7 +19,12 @@
       <a href="../index.html#products">Products</a>
       <a href="../index.html#skills">Skills</a>
       <a href="../index.html#contact">Contact</a>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="テーマ切替">🌙</button>
+      <button class="bulb-toggle" id="themeToggle" type="button" aria-label="テーマ切替(電球の紐を引く)">
+        <span class="socket"></span>
+        <span class="bulb"></span>
+        <span class="cord"></span>
+        <span class="knob"></span>
+      </button>
     </nav>
   </div>
 </header>
@@ -39,7 +44,12 @@
       <span>Python (Flask)</span>
       <span class="status live">公開中</span>
     </div>
-    <h1>fog（くもりガラス）</h1>
+    <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+      <h1>fog（くもりガラス）</h1>
+      <button class="like-btn" type="button" data-like-id="fog" data-base-count="0">
+        <span class="heart">🤍</span><span class="like-count">0</span>
+      </button>
+    </div>
     <p class="subtitle">手のジェスチャーで遊ぶ、インタラクティブな表現作品</p>
     <p class="lede">カメラに映った自分が、湯気でくもった鏡になるブラウザアプリ。親指と人さし指を摘んで動かすと描け、グーで動かすと大きく拭け、画面に息を吹きかけるとまたくもる、遊び心のある表現作品です。</p>
     <div class="phase-note">
@@ -95,7 +105,7 @@
 
   <div class="product-nav">
     <a href="fukushi.html">← 支援記録システム</a>
-    <span></span>
+    <a href="it-news-calendar.html">ITニュースカレンダー →</a>
   </div>
 </div>
 
