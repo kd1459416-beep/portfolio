@@ -145,7 +145,7 @@ header.site{
   display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; align-items: start;
 }
 @media (max-width: 860px){ .hero{ grid-template-columns: 1fr; gap: 28px; } }
-.hero h1{ font-size: clamp(52px, 7vw, 86px); line-height: 1; font-weight: 700; }
+.hero h1{ font-size: clamp(38px, 5vw, 60px); line-height: 1; font-weight: 700; }
 .hero .serif-line{
   font-family: var(--font-serif); font-size: clamp(16px, 2vw, 19px);
   color: var(--ink-muted); font-style: italic; margin-top: 20px;
@@ -362,3 +362,57 @@ table.data-table td.center{ text-align: center; }
 .mock-tab{ font-size: 10.5px; color: var(--ink-muted); padding-bottom: 8px; margin-bottom: -9px; }
 .mock-tab.on{ color: var(--ink); border-bottom: 2px solid var(--accent); }
 .mock-blob{ border-radius: 10px; flex: 1; min-height: 70px; display:flex; align-items:center; justify-content:center; font-size:22px; }
+
+/* ---- 背景装飾：ライトモード=雲 / ダークモード=星 ---- */
+.bg-deco{ position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+
+.bg-deco .cloud{
+  position: absolute; border-radius: 50%;
+  background:
+    radial-gradient(ellipse 60% 55% at 38% 38%, rgba(255,255,255,0.98), rgba(255,255,255,0) 70%),
+    radial-gradient(ellipse at center, rgba(255,255,255,0.95), rgba(231,221,201,0.0) 72%);
+  filter: blur(7px);
+  opacity: 0; transition: opacity .5s ease;
+}
+.bg-deco .c1{ width: 460px; height: 150px; top: 6%;  left: -12%; animation: cloud-drift-r 110s linear infinite; }
+.bg-deco .c2{ width: 340px; height: 110px; top: 34%; right: -10%; animation: cloud-drift-l 140s linear infinite; }
+.bg-deco .c3{ width: 300px; height: 100px; top: 66%; left: 18%;  animation: cloud-drift-r 160s linear infinite; }
+.bg-deco .c4{ width: 260px; height: 90px;  top: 86%; right: 22%; animation: cloud-drift-l 130s linear infinite; }
+
+@keyframes cloud-drift-r{ 0%{ transform: translateX(0); } 50%{ transform: translateX(50px); } 100%{ transform: translateX(0); } }
+@keyframes cloud-drift-l{ 0%{ transform: translateX(0); } 50%{ transform: translateX(-50px); } 100%{ transform: translateX(0); } }
+
+.bg-deco .stars{
+  position: absolute; inset: -10%;
+  opacity: 0; transition: opacity .5s ease;
+  background-image:
+    radial-gradient(1.4px 1.4px at 6% 12%, #fff 100%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 18% 38%, #fff 100%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 32% 8%, #fff 100%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 44% 52%, #fff 100%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 58% 22%, #fff 100%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 68% 64%, #fff 100%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 78% 14%, #fff 100%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 88% 44%, #fff 100%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 12% 72%, #fff 100%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 26% 88%, #fff 100%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 52% 82%, #fff 100%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 94% 78%, #fff 100%, transparent 100%);
+  background-repeat: repeat;
+  background-size: 360px 360px;
+}
+
+@keyframes stars-twinkle{ 0%,100%{ opacity: .75; } 50%{ opacity: .35; } }
+
+:root[data-theme="light"] .bg-deco .cloud{ opacity: .85; }
+:root[data-theme="dark"] .bg-deco .stars{ opacity: .75; animation: stars-twinkle 7s ease-in-out infinite; }
+
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]) .bg-deco .cloud{ opacity: .85; }
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .bg-deco .stars{ opacity: .75; animation: stars-twinkle 7s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion: reduce){
+  .bg-deco .cloud, .bg-deco .stars{ animation: none !important; }
+}
