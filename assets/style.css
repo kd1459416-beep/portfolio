@@ -372,8 +372,9 @@ table.data-table td.center{ text-align: center; }
 .screen-viewport{
   width: 100%; max-width: 520px; border-radius: var(--radius-md);
   border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden; background: var(--surface);
+  transition: height .4s cubic-bezier(.4,0,.2,1);
 }
-.screen-track{ display: flex; transition: transform .55s cubic-bezier(.4,0,.2,1); }
+.screen-track{ display: flex; align-items: flex-start; transition: transform .55s cubic-bezier(.4,0,.2,1); }
 .screen-track figure{ margin: 0; flex: 0 0 100%; }
 .screen-track img{ display: block; width: 100%; height: auto; }
 .screen-dots{ display: flex; gap: 8px; }

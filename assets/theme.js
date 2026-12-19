@@ -44,6 +44,7 @@
   function initScreenCarousels() {
     var carousels = document.querySelectorAll('.screen-carousel');
     carousels.forEach(function (root) {
+      var viewport = root.querySelector('.screen-viewport');
       var track = root.querySelector('.screen-track');
       var slides = Array.prototype.slice.call(root.querySelectorAll('.screen-track figure'));
       var dotsWrap = root.querySelector('.screen-dots');
@@ -58,6 +59,16 @@
         return cap || '';
       }
 
+      function updateHeight() {
+        if (!viewport) return;
+        var slide = slides[index];
+        var w = parseFloat(slide.getAttribute('data-w'));
+        var h = parseFloat(slide.getAttribute('data-h'));
+        if (!w || !h) return;
+        var ratio = h / w;
+        viewport.style.height = Math.round(viewport.clientWidth * ratio) + 'px';
+      }
+
       function render() {
         track.style.transform = 'translateX(-' + (index * 100) + '%)';
         if (dotsWrap) {
@@ -66,6 +77,7 @@
           });
         }
         if (captionEl) captionEl.textContent = captionOf(slides[index]);
+        updateHeight();
       }
 
       function goTo(i) {
@@ -113,6 +125,7 @@
 
       root.addEventListener('mouseenter', stopAuto);
       root.addEventListener('mouseleave', startAuto);
+      window.addEventListener('resize', updateHeight);
 
       render();
       startAuto();
