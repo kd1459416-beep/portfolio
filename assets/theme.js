@@ -41,6 +41,84 @@
     });
   }
 
+  function initScreenCarousels() {
+    var carousels = document.querySelectorAll('.screen-carousel');
+    carousels.forEach(function (root) {
+      var track = root.querySelector('.screen-track');
+      var slides = Array.prototype.slice.call(root.querySelectorAll('.screen-track figure'));
+      var dotsWrap = root.querySelector('.screen-dots');
+      var captionEl = root.querySelector('.screen-caption');
+      if (!track || slides.length === 0) return;
+
+      var index = 0;
+      var timer = null;
+
+      function captionOf(slide) {
+        var cap = slide.getAttribute('data-caption');
+        return cap || '';
+      }
+
+      function render() {
+        track.style.transform = 'translateX(-' + (index * 100) + '%)';
+        if (dotsWrap) {
+          Array.prototype.forEach.call(dotsWrap.children, function (dot, i) {
+            dot.classList.toggle('active', i === index);
+          });
+        }
+        if (captionEl) captionEl.textContent = captionOf(slides[index]);
+      }
+
+      function goTo(i) {
+        index = (i + slides.length) % slides.length;
+        render();
+      }
+
+      function next() { goTo(index + 1); }
+
+      function startAuto() {
+        if (slides.length < 2) return;
+        stopAuto();
+        timer = setInterval(next, 3400);
+      }
+      function stopAuto() {
+        if (timer) { clearInterval(timer); timer = null; }
+      }
+
+      if (dotsWrap && slides.length > 1) {
+        slides.forEach(function (_, i) {
+          var dot = document.createElement('button');
+          dot.type = 'button';
+          dot.setAttribute('aria-label', (i + 1) + '枚目の画面');
+          dot.addEventListener('click', function () {
+            goTo(i);
+            startAuto();
+          });
+          dotsWrap.appendChild(dot);
+        });
+      }
+
+      var startX = null;
+      root.addEventListener('touchstart', function (e) {
+        startX = e.touches[0].clientX;
+        stopAuto();
+      }, { passive: true });
+      root.addEventListener('touchend', function (e) {
+        if (startX === null) return;
+        var dx = e.changedTouches[0].clientX - startX;
+        if (dx < -30) next();
+        else if (dx > 30) goTo(index - 1);
+        startX = null;
+        startAuto();
+      }, { passive: true });
+
+      root.addEventListener('mouseenter', stopAuto);
+      root.addEventListener('mouseleave', startAuto);
+
+      render();
+      startAuto();
+    });
+  }
+
   function initContactPopover() {
     var wrap = document.getElementById('contactPopoverWrap');
     if (!wrap) return;
@@ -64,6 +142,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     initThemeToggle();
     initLikeButtons();
+    initScreenCarousels();
     initContactPopover();
   });
 })();

@@ -366,3 +366,20 @@ table.data-table td.center{ text-align: center; }
 .screens-row{ margin-top: 44px; display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; }
 .screens-row figure{ margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .screens-row figcaption{ font-size: 11.5px; color: var(--ink-muted); }
+
+/* ---- 画面遷移カルーセル ---- */
+.screen-carousel{ margin-top: 44px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.screen-viewport{
+  width: 100%; max-width: 520px; border-radius: var(--radius-md);
+  border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden; background: var(--surface);
+}
+.screen-track{ display: flex; transition: transform .55s cubic-bezier(.4,0,.2,1); }
+.screen-track figure{ margin: 0; flex: 0 0 100%; }
+.screen-track img{ display: block; width: 100%; height: auto; }
+.screen-dots{ display: flex; gap: 8px; }
+.screen-dots button{
+  width: 7px; height: 7px; padding: 0; border: none; border-radius: 50%;
+  background: var(--line); cursor: pointer; transition: background .2s ease, transform .2s ease;
+}
+.screen-dots button.active{ background: var(--accent); transform: scale(1.35); }
+.screen-caption{ font-size: 11.5px; color: var(--ink-muted); min-height: 1.4em; text-align: center; }
