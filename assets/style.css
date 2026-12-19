@@ -198,7 +198,7 @@ header.site{
 .product-hero .eyebrow .status-dot{ width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 .product-hero h1{ font-size: clamp(34px, 5.5vw, 52px); margin-top: 16px; }
 .product-hero .subtitle{ color: var(--ink-muted); font-size: 14.5px; margin-top: 10px; }
-.product-hero .lede{ margin-top: 22px; font-size: 14.5px; color: var(--ink-muted); max-width: 64ch; }
+.product-hero .lede{ margin-top: 22px; font-size: 14.5px; color: var(--ink-muted); }
 
 .phase-note{
   margin-top: 26px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
