@@ -59,14 +59,18 @@
         return cap || '';
       }
 
-      function updateHeight() {
+      function fixedHeight() {
         if (!viewport) return;
-        var slide = slides[index];
-        var w = parseFloat(slide.getAttribute('data-w'));
-        var h = parseFloat(slide.getAttribute('data-h'));
-        if (!w || !h) return;
-        var ratio = h / w;
-        viewport.style.height = Math.round(viewport.clientWidth * ratio) + 'px';
+        var ratios = slides.map(function (s) {
+          var w = parseFloat(s.getAttribute('data-w'));
+          var h = parseFloat(s.getAttribute('data-h'));
+          return (w && h) ? h / w : null;
+        }).filter(function (r) { return r !== null; });
+        if (!ratios.length) return;
+        ratios.sort(function (a, b) { return a - b; });
+        var mid = Math.floor(ratios.length / 2);
+        var median = ratios.length % 2 ? ratios[mid] : (ratios[mid - 1] + ratios[mid]) / 2;
+        viewport.style.height = Math.round(viewport.clientWidth * median) + 'px';
       }
 
       function render() {
@@ -77,7 +81,6 @@
           });
         }
         if (captionEl) captionEl.textContent = captionOf(slides[index]);
-        updateHeight();
       }
 
       function goTo(i) {
@@ -125,8 +128,9 @@
 
       root.addEventListener('mouseenter', stopAuto);
       root.addEventListener('mouseleave', startAuto);
-      window.addEventListener('resize', updateHeight);
+      window.addEventListener('resize', fixedHeight);
 
+      fixedHeight();
       render();
       startAuto();
     });
