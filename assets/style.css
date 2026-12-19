@@ -94,39 +94,24 @@ header.site{
 .site-nav a{ color: var(--ink-muted); text-transform: uppercase; }
 .site-nav a:hover{ color: var(--ink); }
 
-/* ---- 電球コード風ライト/ダーク切替 ---- */
-.bulb-toggle{
-  position: relative; width: 28px; height: 46px; flex: none;
-  background: none; border: none; cursor: pointer; padding: 0;
+/* ---- ライト/ダーク切替（角丸スクエアのアイコンボタン） ---- */
+.theme-toggle{
+  width: 40px; height: 40px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line); border-radius: 10px;
+  background: var(--surface); cursor: pointer; padding: 0;
+  transition: border-color .2s ease, transform .1s ease;
 }
-.bulb-toggle .socket{
-  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-  width: 8px; height: 5px; border-radius: 1px 1px 0 0; background: var(--ink-muted); opacity: .5;
+.theme-toggle:hover{ border-color: var(--ink-muted); }
+.theme-toggle:active{ transform: scale(.94); }
+.theme-toggle svg{ width: 18px; height: 18px; stroke: var(--ink); display: block; }
+.theme-toggle .icon-moon{ display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun{ display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-moon{ display: block; }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .theme-toggle .icon-sun{ display: none; }
+  :root:not([data-theme="light"]) .theme-toggle .icon-moon{ display: block; }
 }
-.bulb-toggle .bulb{
-  position: absolute; top: 4px; left: 50%; transform: translateX(-50%);
-  width: 19px; height: 19px; border-radius: 50%;
-  background: var(--surface-soft); border: 1.5px solid var(--line);
-  transition: background .25s ease, box-shadow .25s ease, border-color .25s ease;
-}
-:root[data-theme="light"] .bulb-toggle .bulb{
-  background: #ffe49a; border-color: #e8c565;
-  box-shadow: 0 0 12px 4px rgba(255,210,110,0.5);
-}
-.bulb-toggle .cord{
-  position: absolute; top: 23px; left: 50%; transform: translateX(-50%);
-  width: 1.5px; height: 14px; background: var(--ink-muted); opacity: .5;
-  transform-origin: top center;
-  transition: height .12s ease;
-}
-.bulb-toggle .knob{
-  position: absolute; top: 36px; left: 50%; transform: translateX(-50%);
-  width: 8px; height: 8px; border-radius: 50%; background: var(--ink-muted); opacity: .6;
-  transition: top .12s ease;
-}
-.bulb-toggle.pulling .cord{ height: 18px; }
-.bulb-toggle.pulling .knob{ top: 40px; }
-.bulb-toggle:hover .bulb{ border-color: var(--ink-muted); }
 
 /* ---- パンくず ---- */
 .breadcrumb{
@@ -179,20 +164,24 @@ header.site{
 
 .like-btn{
   position: relative; z-index: 2;
-  display: inline-flex; align-items: center; gap: 6px;
-  border: none; background: none; cursor: pointer; padding: 2px 0;
-  font-family: var(--font-label); font-size: 12px; color: var(--ink-muted);
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid var(--line); border-radius: 18px; background: var(--surface);
+  cursor: pointer; padding: 8px 16px;
+  font-family: var(--font-label); font-size: 13px; color: var(--ink-muted);
+  transition: border-color .2s ease, color .2s ease;
 }
-.like-btn .heart{ display: inline-block; font-size: 13px; transition: transform .25s cubic-bezier(.4,0,.2,1.6); }
-.like-btn:hover{ color: var(--accent); }
-.like-btn.liked{ color: var(--accent); }
-.like-btn.liked .heart{ transform: scale(1.2); }
+.like-btn .heart{ display: inline-flex; width: 16px; height: 16px; transition: transform .25s cubic-bezier(.4,0,.2,1.6); }
+.like-btn .heart svg{ width: 100%; height: 100%; stroke: currentColor; fill: none; stroke-width: 1.6; transition: fill .2s ease; }
+.like-btn:hover{ border-color: var(--ink-muted); color: var(--ink); }
+.like-btn.liked{ color: var(--accent); border-color: var(--accent); }
+.like-btn.liked .heart svg{ fill: var(--accent); }
+.like-btn.liked .heart{ transform: scale(1.12); }
 .like-btn.pop .heart{ animation: like-pop .4s ease; }
 @keyframes like-pop{
   0%{ transform: scale(1); }
-  35%{ transform: scale(1.5) rotate(-8deg); }
-  60%{ transform: scale(0.9) rotate(4deg); }
-  100%{ transform: scale(1.2); }
+  35%{ transform: scale(1.4) rotate(-8deg); }
+  60%{ transform: scale(0.92) rotate(4deg); }
+  100%{ transform: scale(1.12); }
 }
 
 /* ---- スキル：プレーンな一覧（ピル無し） ---- */
@@ -363,56 +352,17 @@ table.data-table td.center{ text-align: center; }
 .mock-tab.on{ color: var(--ink); border-bottom: 2px solid var(--accent); }
 .mock-blob{ border-radius: 10px; flex: 1; min-height: 70px; display:flex; align-items:center; justify-content:center; font-size:22px; }
 
-/* ---- 背景装飾：ライトモード=雲 / ダークモード=星 ---- */
-.bg-deco{ position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-
-.bg-deco .cloud{
-  position: absolute; border-radius: 50%;
-  background:
-    radial-gradient(ellipse 60% 55% at 38% 38%, rgba(255,255,255,0.98), rgba(255,255,255,0) 70%),
-    radial-gradient(ellipse at center, rgba(255,255,255,0.95), rgba(231,221,201,0.0) 72%);
-  filter: blur(7px);
-  opacity: 0; transition: opacity .5s ease;
+/* ---- 実機スクリーンショット埋め込み ---- */
+.screenshot-frame{
+  width: 100%; max-width: 520px; border-radius: var(--radius-md);
+  border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden; background: var(--surface);
 }
-.bg-deco .c1{ width: 460px; height: 150px; top: 6%;  left: -12%; animation: cloud-drift-r 110s linear infinite; }
-.bg-deco .c2{ width: 340px; height: 110px; top: 34%; right: -10%; animation: cloud-drift-l 140s linear infinite; }
-.bg-deco .c3{ width: 300px; height: 100px; top: 66%; left: 18%;  animation: cloud-drift-r 160s linear infinite; }
-.bg-deco .c4{ width: 260px; height: 90px;  top: 86%; right: 22%; animation: cloud-drift-l 130s linear infinite; }
+.screenshot-frame img{ display: block; width: 100%; height: auto; }
+.screenshot-frame.phone{ max-width: 260px; }
 
-@keyframes cloud-drift-r{ 0%{ transform: translateX(0); } 50%{ transform: translateX(50px); } 100%{ transform: translateX(0); } }
-@keyframes cloud-drift-l{ 0%{ transform: translateX(0); } 50%{ transform: translateX(-50px); } 100%{ transform: translateX(0); } }
-
-.bg-deco .stars{
-  position: absolute; inset: -10%;
-  opacity: 0; transition: opacity .5s ease;
-  background-image:
-    radial-gradient(1.4px 1.4px at 6% 12%, #fff 100%, transparent 100%),
-    radial-gradient(1.2px 1.2px at 18% 38%, #fff 100%, transparent 100%),
-    radial-gradient(1.6px 1.6px at 32% 8%, #fff 100%, transparent 100%),
-    radial-gradient(1.1px 1.1px at 44% 52%, #fff 100%, transparent 100%),
-    radial-gradient(1.4px 1.4px at 58% 22%, #fff 100%, transparent 100%),
-    radial-gradient(1.2px 1.2px at 68% 64%, #fff 100%, transparent 100%),
-    radial-gradient(1.6px 1.6px at 78% 14%, #fff 100%, transparent 100%),
-    radial-gradient(1.1px 1.1px at 88% 44%, #fff 100%, transparent 100%),
-    radial-gradient(1.3px 1.3px at 12% 72%, #fff 100%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 26% 88%, #fff 100%, transparent 100%),
-    radial-gradient(1.2px 1.2px at 52% 82%, #fff 100%, transparent 100%),
-    radial-gradient(1.4px 1.4px at 94% 78%, #fff 100%, transparent 100%);
-  background-repeat: repeat;
-  background-size: 360px 360px;
-}
-
-@keyframes stars-twinkle{ 0%,100%{ opacity: .75; } 50%{ opacity: .35; } }
-
-:root[data-theme="light"] .bg-deco .cloud{ opacity: .85; }
-:root[data-theme="dark"] .bg-deco .stars{ opacity: .75; animation: stars-twinkle 7s ease-in-out infinite; }
-
-@media (prefers-color-scheme: light){
-  :root:not([data-theme="dark"]) .bg-deco .cloud{ opacity: .85; }
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]) .bg-deco .stars{ opacity: .75; animation: stars-twinkle 7s ease-in-out infinite; }
-}
-@media (prefers-reduced-motion: reduce){
-  .bg-deco .cloud, .bg-deco .stars{ animation: none !important; }
-}
+.screens-stack{ margin-top: 44px; display: flex; flex-direction: column; align-items: center; gap: 36px; }
+.screens-stack figure{ margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.screens-stack figcaption{ font-size: 11.5px; color: var(--ink-muted); }
+.screens-row{ margin-top: 44px; display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; }
+.screens-row figure{ margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.screens-row figcaption{ font-size: 11.5px; color: var(--ink-muted); }

@@ -12,14 +12,6 @@
 </head>
 <body>
 
-<div class="bg-deco" aria-hidden="true">
-  <span class="cloud c1"></span>
-  <span class="cloud c2"></span>
-  <span class="cloud c3"></span>
-  <span class="cloud c4"></span>
-  <span class="stars"></span>
-</div>
-
 <header class="site">
   <div class="site-inner">
     <a class="brand" href="../index.html">花房舞央 — PORTFOLIO</a>
@@ -27,11 +19,9 @@
       <a href="../index.html#products">Products</a>
       <a href="../index.html#skills">Skills</a>
       <a href="../index.html#contact">Contact</a>
-      <button class="bulb-toggle" id="themeToggle" type="button" aria-label="テーマ切替(電球の紐を引く)">
-        <span class="socket"></span>
-        <span class="bulb"></span>
-        <span class="cord"></span>
-        <span class="knob"></span>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="テーマ切替">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
       </button>
     </nav>
   </div>
@@ -54,7 +44,7 @@
     <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
       <h1>ITニュースカレンダー</h1>
       <button class="like-btn" type="button" data-like-id="it-news-calendar" data-base-count="0">
-        <span class="heart">🤍</span><span class="like-count">0</span>
+        <span class="heart"><svg viewBox="0 0 24 24"><path d="M12 20.3s-7.3-4.5-9.7-9C1 8.2 2.4 4.6 6 4.6c2 0 3.5 1.1 4.7 2.7A5.9 5.9 0 0 1 15.4 4.6c3.6 0 5 3.6 3.7 6.7-2.4 4.5-9.7 9-9.7 9Z"/></svg></span><span class="like-count">0</span>
       </button>
     </div>
     <p class="subtitle">RSSを集めて、月/週カレンダーで眺められるようにするツール</p>
@@ -65,28 +55,16 @@
     </div>
   </div>
 
-  <div class="device-row">
-    <div class="browser-frame">
-      <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">it-news-calendar</span></div>
-      <div class="screen">
-        <div class="mock-pad">
-          <div class="mock-tab-row">
-            <span class="mock-tab on">ニュース</span>
-            <span class="mock-tab">技術ブログ</span>
-          </div>
-          <div class="mock-row" style="flex-wrap:wrap; gap:6px;">
-            <span class="mock-tab">AI</span>
-            <span class="mock-tab">セキュリティ</span>
-            <span class="mock-tab">政策・行政</span>
-          </div>
-          <div class="mock-table-row"><span>16日(今日)</span><span>14件</span></div>
-          <div class="mock-table-row"><span>15日</span><span>17件</span></div>
-          <div class="mock-table-row"><span>14日</span><span>3件</span></div>
-        </div>
-      </div>
-    </div>
+  <div class="screens-stack">
+    <figure>
+      <div class="screenshot-frame"><img src="../assets/screens/news-screenshot-news.jpg" alt="ITニュースカレンダーのニュース画面(官公庁の記事のみ表示)" loading="lazy"></div>
+      <figcaption>ニュース画面 — 記事タイトルの出典：デジタル庁・総務省ウェブサイト</figcaption>
+    </figure>
+    <figure>
+      <div class="screenshot-frame"><img src="../assets/screens/news-screenshot-blog.jpg" alt="ITニュースカレンダーの技術ブログ画面" loading="lazy"></div>
+      <figcaption>技術ブログ画面(記事タイトル・配信元は説明用の見本データ)</figcaption>
+    </figure>
   </div>
-  <p class="mock-note">※実際の画面そのものではなく、構成を示す簡易イメージです</p>
 
   <div class="product-section">
     <h4>きっかけ</h4>

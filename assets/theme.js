@@ -4,17 +4,13 @@
       || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   }
 
-  function initBulbToggle() {
+  function initThemeToggle() {
     var btn = document.getElementById('themeToggle');
     if (!btn) return;
     btn.addEventListener('click', function () {
-      btn.classList.add('pulling');
-      setTimeout(function () {
-        var next = getTheme() === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem('mh-theme', next);
-      }, 90);
-      setTimeout(function () { btn.classList.remove('pulling'); }, 260);
+      var next = getTheme() === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('mh-theme', next);
     });
   }
 
@@ -25,13 +21,11 @@
       if (!id) return;
       var key = 'mh-like-' + id;
       var countEl = btn.querySelector('.like-count');
-      var heartEl = btn.querySelector('.heart');
       var baseCount = parseInt(btn.getAttribute('data-base-count') || '0', 10);
 
       function render() {
         var liked = localStorage.getItem(key) === '1';
         btn.classList.toggle('liked', liked);
-        if (heartEl) heartEl.textContent = liked ? '❤️' : '🤍';
         if (countEl) countEl.textContent = baseCount + (liked ? 1 : 0);
       }
       render();
@@ -68,7 +62,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    initBulbToggle();
+    initThemeToggle();
     initLikeButtons();
     initContactPopover();
   });
