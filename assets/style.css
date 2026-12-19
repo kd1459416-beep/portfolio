@@ -317,13 +317,13 @@ footer.site{
 .contact-popover-wrap.open .contact-popover{ opacity: 1; pointer-events: auto; transform: translateY(0); }
 
 /* ---- 表（課題と解決策・競合比較など） ---- */
-.table-wrap{ overflow-x: auto; margin-top: 16px; border-top: 1px solid var(--line); }
+.table-wrap{ overflow-x: auto; margin-top: 16px; border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
 table.data-table{ width: 100%; border-collapse: collapse; min-width: 520px; font-size: 13px; }
 table.data-table th{
   text-align: left; font-family: var(--font-label); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase;
-  color: var(--ink-muted); padding: 12px 12px 10px 0; border-bottom: 1px solid var(--line);
+  color: var(--ink-muted); padding: 12px 12px 10px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
 }
-table.data-table td{ padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); color: var(--ink-muted); vertical-align: top; }
+table.data-table td{ padding: 12px 12px 12px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); color: var(--ink-muted); vertical-align: top; }
 table.data-table tr:last-child td{ border-bottom: none; }
 table.data-table td.strong-cell{ color: var(--ink); font-weight: 700; white-space: nowrap; }
 table.data-table th.self-col{ color: var(--accent); }
