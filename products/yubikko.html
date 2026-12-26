@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ゆびっこ劇場 | 花房舞央 ポートフォリオ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Fraunces:ital,wght@1,400&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){var t=localStorage.getItem('mh-theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="site-inner">
+    <a class="brand" href="../index.html">花房舞央 — PORTFOLIO</a>
+    <nav class="site-nav">
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="テーマ切替">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="breadcrumb">
+    <a href="../index.html">TOP</a><span class="sep">/</span>
+    <a href="../index.html#products">Products</a><span class="sep">/</span>
+    <span class="current">ゆびっこ劇場</span>
+  </div>
+
+  <div class="product-hero">
+    <div class="eyebrow">
+      <span>WEB・インタラクティブ・JavaScript</span>
+      <span class="status-dot"></span>
+      <span>公開中</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+      <h1>ゆびっこ劇場</h1>
+      <button class="like-btn" type="button" data-like-id="yubikko" data-base-count="0">
+        <span class="heart"><svg viewBox="0 0 24 24"><path d="M12 20.3s-7.3-4.5-9.7-9C1 8.2 2.4 4.6 6 4.6c2 0 3.5 1.1 4.7 2.7A5.9 5.9 0 0 1 15.4 4.6c3.6 0 5 3.6 3.7 6.7-2.4 4.5-9.7 9-9.7 9Z"/></svg></span><span class="like-count">0</span>
+      </button>
+    </div>
+    <p class="subtitle">指人形がなくても、指を立てるだけで人形劇ができるブラウザアプリ</p>
+    <p class="lede">カメラに手を向けて指を立てると、その指先に物語の登場人物が指人形として現れます。右手は味方、左手は敵のように両手で役を持ち、「つぎへ」でセリフを進めながら人形劇を演じられます。場面に合わせて背景が変わり、台本を書けば自分だけの物語も作れます。</p>
+    <div class="phase-note">
+      <b>公開状況</b>
+      <span>デモサイトで公開中</span>
+    </div>
+  </div>
+
+  <div class="screen-carousel">
+    <div class="screen-viewport">
+      <div class="screen-track">
+        <figure data-caption="ももたろう — 右手に仲間、左手におにを持って、鬼ヶ島の場面を演じる" data-w="1200" data-h="750"><img src="../assets/screens/yubi-momotaro.jpg" alt="ゆびっこ劇場で、ももたろうと仲間たちが鬼ヶ島でおにと向き合っている場面" loading="lazy"></figure>
+        <figure data-caption="さんびきのこぶた — 話しているキャラクターは口が動き、吹き出しが出る" data-w="1200" data-h="750"><img src="../assets/screens/yubi-kobuta.jpg" alt="レンガの家の前で、おおかみがセリフを話している場面" loading="lazy"></figure>
+        <figure data-caption="おおきなかぶ — 場面ごとに背景が切り替わり、情景が伝わる" data-w="1200" data-h="750"><img src="../assets/screens/yubi-kabu.jpg" alt="畑で大きなかぶを抜こうとしている場面" loading="lazy"></figure>
+        <figure data-caption="台本エディタ — 指ごとの配役・セリフ・場面を書くと、自分の物語で遊べる" data-w="1200" data-h="729"><img src="../assets/screens/yubi-editor.jpg" alt="キャラクターとセリフを書き込む台本エディタの画面" loading="lazy"></figure>
+      </div>
+    </div>
+    <div class="screen-dots"></div>
+    <p class="screen-caption"></p>
+  </div>
+
+  <div class="product-section">
+    <h4>主な機能</h4>
+    <ul class="bullet-list">
+      <li>手の検出で、立てた指の先に指人形を表示。指を曲げると引っ込む</li>
+      <li>両手対応。右手は味方・左手は敵のように、手ごとに配役できる</li>
+      <li>話しているキャラクターの口が動き、吹き出しと字幕でセリフを表示</li>
+      <li>川・森・海・鬼ヶ島・わらの家など、場面ごとに切り替わる背景</li>
+      <li>カメラ映像を「そのまま／手だけイラスト／かくす」から選べる</li>
+      <li>簡単な書き方の台本で、自分だけの物語を作れる</li>
+      <li>作った物語は、コピーや共有リンクで友だちに送れる（物語はリンクの中に入れて、サーバーには保存しない）</li>
+    </ul>
+  </div>
+
+  <div class="product-section">
+    <h4>工夫したところ</h4>
+    <p>実際に指を動かしながら遊んでみて、操作のしやすさを何度も見直しました。最初は片手に全員を乗せていましたが、「右手は味方、左手は敵」と分けたほうが役を演じ分けやすいと気づき、両手対応に変えました。敵役は親指に置いて、味方どうしの指の間に挟まないようにしています。隣り合う指は一緒に曲がりやすいからです。</p>
+    <p style="margin-top:10px;">また、人前や家庭で使うときに顔や体を映したくない場面もあると考え、カメラ映像を隠して手の形だけをイラストで描くモードを用意しました。</p>
+  </div>
+
+  <div class="product-section">
+    <h4>プライバシーと著作権への配慮</h4>
+    <p>カメラ映像と手の検出はすべてブラウザの中で完結し、映像を外部に送ったり保存したりしません。収録している「ももたろう」「さんびきのこぶた」「おおきなかぶ」は、昔話のあらすじをもとに文章を書き下ろし、キャラクターや背景もすべてコードで描いたオリジナルです。特定の絵本の文章や絵は使っていません。</p>
+  </div>
+
+  <div class="product-section">
+    <h4>技術スタック</h4>
+    <div>
+      <div class="stack-row"><div class="layer">クライアント</div><div><div class="tech">HTML / CSS / JavaScript</div><div class="role">画面・台本の読み込み・物語の進行</div></div></div>
+      <div class="stack-row"><div class="layer">手の検出</div><div><div class="tech">MediaPipe Hand Landmarker</div><div class="role">両手21点の関節位置から指の向きと曲げ伸ばしを判定</div></div></div>
+      <div class="stack-row"><div class="layer">描画</div><div><div class="tech">Canvas 2D</div><div class="role">指人形・背景・吹き出しのアニメーション</div></div></div>
+    </div>
+    <p style="margin-top:14px; font-size:11.5px;">Lilian Chiu さん(@lilian.chiuuu)の作品を参考にしました。</p>
+  </div>
+
+  <div class="links-row">
+    <a class="btn primary" href="https://github.com/kd1459416-beep/yubikko" target="_blank" rel="noopener">GitHub リポジトリ</a>
+    <a class="btn ghost" href="https://kd1459416-beep.github.io/yubikko/" target="_blank" rel="noopener">デモを見る</a>
+  </div>
+
+  <div class="product-nav">
+    <a href="it-news-calendar.html">← ITニュースカレンダー</a>
+    <span></span>
+  </div>
+</div>
+
+<footer class="site">
+  <div class="wrap" style="padding:0; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+    <span>花房舞央 — 神戸電子専門学校 AIシステム開発学科</span>
+    <a href="../index.html">← ポートフォリオ トップへ</a>
+  </div>
+</footer>
+
+<script src="../assets/theme.js"></script>
+</body>
+</html>
